@@ -27,6 +27,12 @@ export function SiteFooter() {
           <Link to="/about" className="text-fg-muted no-underline hover:text-fg">
             About
           </Link>
+          <Link to="/privacy" className="text-fg-muted no-underline hover:text-fg">
+            Privacy
+          </Link>
+          <Link to="/terms" className="text-fg-muted no-underline hover:text-fg">
+            Terms
+          </Link>
         </div>
       </div>
     </footer>

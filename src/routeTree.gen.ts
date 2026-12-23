@@ -18,6 +18,8 @@ import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LeadersRouteImport } from './routes/leaders'
 import { Route as MeRouteImport } from './routes/me'
 import { Route as PetitionsRouteImport } from './routes/petitions'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiAuthRouteImport } from './routes/api/auth'
 import { Route as ApiClaimLeaderRouteImport } from './routes/api/claim-leader'
 import { Route as ApiForkRouteImport } from './routes/api/fork'
@@ -74,6 +76,16 @@ const MeRoute = MeRouteImport.update({
 const PetitionsRoute = PetitionsRouteImport.update({
   id: '/petitions',
   path: '/petitions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthRoute = ApiAuthRouteImport.update({
@@ -147,6 +159,8 @@ export interface FileRoutesByFullPath {
   '/leaders': typeof LeadersRoute
   '/me': typeof MeRoute
   '/petitions': typeof PetitionsRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/api/auth': typeof ApiAuthRoute
   '/api/claim-leader': typeof ApiClaimLeaderRoute
   '/api/fork': typeof ApiForkRoute
@@ -170,6 +184,8 @@ export interface FileRoutesByTo {
   '/leaders': typeof LeadersRoute
   '/me': typeof MeRoute
   '/petitions': typeof PetitionsRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/api/auth': typeof ApiAuthRoute
   '/api/claim-leader': typeof ApiClaimLeaderRoute
   '/api/fork': typeof ApiForkRoute
@@ -194,6 +210,8 @@ export interface FileRoutesById {
   '/leaders': typeof LeadersRoute
   '/me': typeof MeRoute
   '/petitions': typeof PetitionsRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/api/auth': typeof ApiAuthRoute
   '/api/claim-leader': typeof ApiClaimLeaderRoute
   '/api/fork': typeof ApiForkRoute
@@ -219,6 +237,8 @@ export interface FileRouteTypes {
     | '/leaders'
     | '/me'
     | '/petitions'
+    | '/privacy'
+    | '/terms'
     | '/api/auth'
     | '/api/claim-leader'
     | '/api/fork'
@@ -242,6 +262,8 @@ export interface FileRouteTypes {
     | '/leaders'
     | '/me'
     | '/petitions'
+    | '/privacy'
+    | '/terms'
     | '/api/auth'
     | '/api/claim-leader'
     | '/api/fork'
@@ -265,6 +287,8 @@ export interface FileRouteTypes {
     | '/leaders'
     | '/me'
     | '/petitions'
+    | '/privacy'
+    | '/terms'
     | '/api/auth'
     | '/api/claim-leader'
     | '/api/fork'
@@ -289,6 +313,8 @@ export interface RootRouteChildren {
   LeadersRoute: typeof LeadersRoute
   MeRoute: typeof MeRoute
   PetitionsRoute: typeof PetitionsRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   ApiAuthRoute: typeof ApiAuthRoute
   ApiClaimLeaderRoute: typeof ApiClaimLeaderRoute
   ApiForkRoute: typeof ApiForkRoute
@@ -366,6 +392,20 @@ declare module '@tanstack/react-router' {
       path: '/petitions'
       fullPath: '/petitions'
       preLoaderRoute: typeof PetitionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth': {
@@ -465,6 +505,8 @@ const rootRouteChildren: RootRouteChildren = {
   LeadersRoute: LeadersRoute,
   MeRoute: MeRoute,
   PetitionsRoute: PetitionsRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   ApiAuthRoute: ApiAuthRoute,
   ApiClaimLeaderRoute: ApiClaimLeaderRoute,
   ApiForkRoute: ApiForkRoute,

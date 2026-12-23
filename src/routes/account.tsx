@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { usePulseStore } from "@/lib/pulse/store";
+import { syncSharedPulse, usePulseStore } from "@/lib/pulse/store";
 import type { PulsePerson } from "@/lib/pulse/types";
 import { LEVEL_LABELS, verificationBadge } from "@/lib/pulse/verify";
 import { privateHead } from "@/lib/seo";
@@ -20,10 +20,16 @@ function AccountPage() {
   const person = usePulseStore((s) => s.person);
   const setPerson = usePulseStore((s) => s.setPerson);
 
+  // Signing in or out changes whose signatures the server sends back.
+  const onPerson = (p: PulsePerson | null) => {
+    setPerson(p);
+    void syncSharedPulse();
+  };
+
   if (person) {
-    return <ProfilePanel person={person} onPerson={setPerson} />;
+    return <ProfilePanel person={person} onPerson={onPerson} />;
   }
-  return <AuthPanel onPerson={setPerson} />;
+  return <AuthPanel onPerson={onPerson} />;
 }
 
 function AuthPanel({
