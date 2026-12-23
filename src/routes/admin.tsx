@@ -9,7 +9,7 @@ import {
   type OwnerDashboard,
   type PulseCounts,
 } from "@/lib/pulse/admin-stats";
-import { usePulseStore } from "@/lib/pulse/store";
+import { syncSharedPulse, usePulseStore } from "@/lib/pulse/store";
 import type { PulsePerson } from "@/lib/pulse/types";
 import { privateHead } from "@/lib/seo";
 
@@ -155,6 +155,7 @@ function AdminPage() {
         return;
       }
       setPerson(data.person);
+      void syncSharedPulse();
       toast.success("Signed in");
     } finally {
       setBusy(false);
