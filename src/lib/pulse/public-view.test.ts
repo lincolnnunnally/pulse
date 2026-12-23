@@ -32,10 +32,23 @@ test("a visitor gets counts and ratings, never who signed", () => {
 
 test("a signed-in person gets their own signature back whole, and nobody else's", () => {
   const other = sig({ id: "s2", name: "Bo", email: "bo@example.com", personId: "person-bo" });
-  const out = publicSignatures([sig({}), other], { id: "person-ada", email: "ada@example.com" });
+  const out = publicSignatures([sig({}), other], {
+    id: "person-ada",
+    email: "ada@example.com",
+    emailVerified: false,
+  });
   assert.equal(out[0].email, "ada@example.com");
   assert.equal(out[1].email, "");
   assert.equal(out[1].name, "");
+});
+
+test("registering someone else's email does not reveal their signature", () => {
+  const stranger = { id: "person-x", email: "ada@example.com", emailVerified: false };
+  assert.equal(publicSignatures([sig({})], stranger)[0].name, "");
+  assert.equal(publicSignatures([sig({})], { ...stranger, emailVerified: true })[0].name, "");
+  const old = sig({ personId: undefined });
+  assert.equal(publicSignatures([old], stranger)[0].name, "");
+  assert.equal(publicSignatures([old], { ...stranger, emailVerified: true })[0].name, "Ada Neighbor");
 });
 
 test("a notice keeps the sender's name but not their email or the text", () => {
